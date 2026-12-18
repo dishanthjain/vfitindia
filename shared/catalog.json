@@ -2,19 +2,19 @@
   {
     "id": 1,
     "name": "Crunchy Natural Peanut Butter",
-    "price": 100,
+    "price": 95,
     "packOptions": [
       {
         "label": "250g",
-        "price": 100
+        "price": 95
       },
       {
         "label": "500g",
-        "price": 199
+        "price": 190
       },
       {
         "label": "1kg",
-        "price": 399
+        "price": 380
       }
     ],
     "image": "/images/jars/crunchy-natural.webp",
@@ -26,19 +26,19 @@
   {
     "id": 9,
     "name": "Smooth Natural Peanut Butter",
-    "price": 100,
+    "price": 95,
     "packOptions": [
       {
         "label": "250g",
-        "price": 100
+        "price": 95
       },
       {
         "label": "500g",
-        "price": 199
+        "price": 190
       },
       {
         "label": "1kg",
-        "price": 399
+        "price": 380
       }
     ],
     "image": "/images/jars/smooth-natural.webp",
@@ -74,19 +74,19 @@
   {
     "id": 10,
     "name": "Smooth Chocolate Peanut Butter",
-    "price": 104,
+    "price": 102.5,
     "packOptions": [
       {
         "label": "250g",
-        "price": 104
+        "price": 102.5
       },
       {
         "label": "500g",
-        "price": 209
+        "price": 205
       },
       {
         "label": "1kg",
-        "price": 419
+        "price": 410
       }
     ],
     "image": "/images/jars/smooth-chocolate.webp",
@@ -193,19 +193,19 @@
   {
     "id": 8,
     "name": "Masala Tofu",
-    "price": 50,
+    "price": 62.5,
     "packOptions": [
       {
         "label": "250g",
-        "price": 50
+        "price": 62.5
       },
       {
         "label": "500g",
-        "price": 100
+        "price": 125
       },
       {
         "label": "1kg",
-        "price": 200
+        "price": 250
       }
     ],
     "image": "/images/fresh-tofu.png",
@@ -217,19 +217,19 @@
   {
     "id": 5,
     "name": "V Fit Unsweetened Soy Milk",
-    "price": 10,
+    "price": 12.5,
     "packOptions": [
       {
-        "label": "250g",
-        "price": 10
+        "label": "250ml",
+        "price": 12.5
       },
       {
-        "label": "500g",
-        "price": 20
+        "label": "500ml",
+        "price": 25
       },
       {
-        "label": "1kg",
-        "price": 40
+        "label": "1L",
+        "price": 50
       }
     ],
     "image": "/images/soy-milk.png",
@@ -249,10 +249,24 @@
   {
     "id": 7,
     "name": "V Fit Varanasi Vegan Thandai",
-    "price": 220,
+    "price": 27.5,
     "image": "/images/varanasi-vegan-thandai.png",
     "category": "Beverages",
     "subtitle": "A Varanasi-Inspired Classic",
-    "description": "Enjoy a plant-based take on traditional Varanasi thandai. Serve it chilled for a refreshing drink, or use it as a flavourful base for your favourite festive beverages."
+    "description": "Enjoy a plant-based take on traditional Varanasi thandai. Serve it chilled for a refreshing drink, or use it as a flavourful base for your favourite festive beverages.",
+    "packOptions": [
+      {
+        "label": "250ml",
+        "price": 27.5
+      },
+      {
+        "label": "500ml",
+        "price": 55
+      },
+      {
+        "label": "1L",
+        "price": 110
+      }
+    ]
   }
 ]
