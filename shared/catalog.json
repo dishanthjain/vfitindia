@@ -1,0 +1,258 @@
+[
+  {
+    "id": 1,
+    "name": "Crunchy Natural Peanut Butter",
+    "price": 100,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 100
+      },
+      {
+        "label": "500g",
+        "price": 199
+      },
+      {
+        "label": "1kg",
+        "price": 399
+      }
+    ],
+    "image": "/images/jars/crunchy-natural.webp",
+    "category": "Peanut Butter",
+    "subtitle": "Delicious Crunchy Spread",
+    "description": "Enjoy the rich, nutty flavor of this crunchy peanut butter, made from premium roasted peanuts. Perfect for spreading on toast, adding to smoothies, or using in your favorite recipes.",
+    "jarId": "crunchy-natural"
+  },
+  {
+    "id": 9,
+    "name": "Smooth Natural Peanut Butter",
+    "price": 100,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 100
+      },
+      {
+        "label": "500g",
+        "price": 199
+      },
+      {
+        "label": "1kg",
+        "price": 399
+      }
+    ],
+    "image": "/images/jars/smooth-natural.webp",
+    "category": "Peanut Butter",
+    "subtitle": "Smooth Natural Spread",
+    "description": "Smooth peanut butter for toast, oats or smoothies.",
+    "jarId": "smooth-natural"
+  },
+  {
+    "id": 2,
+    "name": "Crunchy Chocolate Peanut Butter",
+    "price": 104,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 104
+      },
+      {
+        "label": "500g",
+        "price": 209
+      },
+      {
+        "label": "1kg",
+        "price": 419
+      }
+    ],
+    "image": "/images/jars/crunchy-chocolate.webp",
+    "category": "Peanut Butter",
+    "subtitle": "Crunchy Chocolate Spread",
+    "description": "Enjoy the combination of roasted peanut flavour and chocolate in a crunchy spread. Perfect on toast, stirred into oats, blended into smoothies, or enjoyed as a quick snack.",
+    "jarId": "crunchy-chocolate"
+  },
+  {
+    "id": 10,
+    "name": "Smooth Chocolate Peanut Butter",
+    "price": 104,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 104
+      },
+      {
+        "label": "500g",
+        "price": 209
+      },
+      {
+        "label": "1kg",
+        "price": 419
+      }
+    ],
+    "image": "/images/jars/smooth-chocolate.webp",
+    "category": "Peanut Butter",
+    "subtitle": "Smooth Chocolate Spread",
+    "description": "Smooth peanut butter with chocolate flavour.",
+    "jarId": "smooth-chocolate"
+  },
+  {
+    "id": 11,
+    "name": "Smooth Chocolate Peanut Butter with Jaggery",
+    "price": 104,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 104
+      },
+      {
+        "label": "500g",
+        "price": 209
+      },
+      {
+        "label": "1kg",
+        "price": 419
+      }
+    ],
+    "image": "/images/jars/smooth-jaggery.webp",
+    "category": "Peanut Butter",
+    "subtitle": "Smooth Chocolate & Jaggery Spread",
+    "description": "Smooth chocolate peanut butter with jaggery.",
+    "jarId": "smooth-jaggery"
+  },
+  {
+    "id": 12,
+    "name": "Crunchy Chocolate Peanut Butter with Jaggery",
+    "price": 104,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 104
+      },
+      {
+        "label": "500g",
+        "price": 209
+      },
+      {
+        "label": "1kg",
+        "price": 419
+      }
+    ],
+    "image": "/images/jars/crunchy-jaggery.webp",
+    "category": "Peanut Butter",
+    "subtitle": "Crunchy Chocolate & Jaggery Spread",
+    "description": "Crunchy chocolate peanut butter with jaggery.",
+    "jarId": "crunchy-jaggery"
+  },
+  {
+    "id": 3,
+    "name": "V Fit Dark Chocolate Peanut Butter",
+    "price": 104,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 104
+      },
+      {
+        "label": "500g",
+        "price": 209
+      },
+      {
+        "label": "1kg",
+        "price": 419
+      }
+    ],
+    "image": "/images/peanut-butter-product.png",
+    "category": "Peanut Butter",
+    "subtitle": "Rich Dark Chocolate Spread",
+    "description": "A rich blend of peanut butter and dark chocolate flavour. Spread it on toast, pair it with fruit, stir it into oats, or use it to add a chocolatey touch to your favourite recipes."
+  },
+  {
+    "id": 4,
+    "name": "Fresh Tofu",
+    "price": 50,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 50
+      },
+      {
+        "label": "500g",
+        "price": 100
+      },
+      {
+        "label": "1kg",
+        "price": 200
+      }
+    ],
+    "image": "/images/fresh-tofu.png",
+    "badge": "Fresh",
+    "category": "Tofu",
+    "subtitle": "Fresh Plant-Based Tofu",
+    "description": "A versatile plant-based staple for everyday cooking. Cut it into cubes for curries and stir-fries, crumble it into bhurji, or add it to wraps, salads, and other favourite meals."
+  },
+  {
+    "id": 8,
+    "name": "Masala Tofu",
+    "price": 50,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 50
+      },
+      {
+        "label": "500g",
+        "price": 100
+      },
+      {
+        "label": "1kg",
+        "price": 200
+      }
+    ],
+    "image": "/images/fresh-tofu.png",
+    "badge": "Fresh",
+    "category": "Tofu",
+    "subtitle": "Seasoned Plant-Based Tofu",
+    "description": "A flavourful tofu option for easy everyday meals. Add it to curries, toss it into stir-fries, wrap it in flatbreads, or serve it alongside rice and vegetables."
+  },
+  {
+    "id": 5,
+    "name": "V Fit Unsweetened Soy Milk",
+    "price": 10,
+    "packOptions": [
+      {
+        "label": "250g",
+        "price": 10
+      },
+      {
+        "label": "500g",
+        "price": 20
+      },
+      {
+        "label": "1kg",
+        "price": 40
+      }
+    ],
+    "image": "/images/soy-milk.png",
+    "category": "Plant Milk",
+    "subtitle": "Unsweetened Plant-Based Milk",
+    "description": "A simple, unsweetened soy milk for everyday use. Enjoy it chilled, pour it over cereal, add it to smoothies, or use it in tea, coffee, and your favourite recipes."
+  },
+  {
+    "id": 6,
+    "name": "V Fit Sprouted Almond Milk",
+    "price": 290,
+    "image": "/images/sprouted-almond-milk.png",
+    "category": "Plant Milk",
+    "subtitle": "Smooth Sprouted Almond Milk",
+    "description": "A smooth almond-based drink for everyday moments. Enjoy it chilled, pour it over cereal, blend it into smoothies, or use it in recipes that call for plant-based milk."
+  },
+  {
+    "id": 7,
+    "name": "V Fit Varanasi Vegan Thandai",
+    "price": 220,
+    "image": "/images/varanasi-vegan-thandai.png",
+    "category": "Beverages",
+    "subtitle": "A Varanasi-Inspired Classic",
+    "description": "Enjoy a plant-based take on traditional Varanasi thandai. Serve it chilled for a refreshing drink, or use it as a flavourful base for your favourite festive beverages."
+  }
+]

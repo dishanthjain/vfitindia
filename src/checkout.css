@@ -1,0 +1,19 @@
+.vfit-checkout{padding-block:clamp(30px,6vw,78px)}
+.vfit-checkout h1{margin:14px 0;font-size:clamp(38px,8vw,86px);line-height:1}
+.vfit-checkout h2{margin:0 0 14px;font-size:22px}
+.vfit-checkout form h2:not(:first-child){margin-top:24px}
+.vfit-checkout .checkout-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start;margin-top:22px}
+.vfit-checkout .checkout-panel{background:#fff;color:#203528;border:1px solid #dce5dc;border-radius:22px;padding:clamp(18px,3vw,30px);min-width:0}
+.vfit-checkout label{display:block;margin-bottom:12px;font-size:14px;font-weight:650}
+.vfit-checkout input:not([type="checkbox"]),.vfit-checkout select{display:block;width:100%;min-width:0;margin-top:4px;padding:10px;border:1px solid #9eaea3;border-radius:9px;background:white;color:inherit;font:inherit}
+.vfit-checkout .checkout-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.vfit-checkout .checkout-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.vfit-checkout .checkout-product{border-bottom:1px solid #dce5dc}
+.vfit-checkout .checkout-product span{flex:1;min-width:0}
+.vfit-checkout .checkout-product img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.vfit-checkout .checkout-total{border-top:1px solid #dce5dc;font-size:20px}
+@media(max-width:720px){.vfit-checkout .checkout-grid{grid-template-columns:1fr}}
+.cart-total .local-delivery-note{grid-column:1/-1;margin:0}
+
+.checkout-coupon{margin:18px 0;padding:14px;background:#f2f5f1;border-radius:12px}
+.checkout-policy-links a{text-decoration:underline}

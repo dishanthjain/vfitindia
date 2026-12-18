@@ -1,0 +1,53 @@
+.jar-collection{padding:28px 0 46px}
+.jar-collection h2{font-size:clamp(30px,5vw,52px);letter-spacing:-.045em;margin:0 0 10px}
+.jar-collection>p{margin:0 0 22px;line-height:1.6}
+.jar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.jar-card{display:grid;align-content:start;gap:8px;text-align:left;border:1px solid #deded6;border-radius:20px;background:#fff;color:inherit;padding:0 0 16px;overflow:hidden;cursor:pointer}
+.jar-card:hover,.jar-card:focus-visible{border-color:#5c8984}
+.jar-card img{width:100%;aspect-ratio:1.18;object-fit:contain;background:#ecebe9}
+.jar-card strong,.jar-card>span{margin-inline:16px}
+.jar-card>span{font-size:13px;color:#315e55}
+.jar-dialog{position:fixed;inset:0;width:min(910px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:clamp(16px,4vw,32px);border:1px solid #d9ded7;border-radius:24px;background:#fbfaf6;color:#374259;overflow:auto}
+.jar-dialog::backdrop{background:#202938b8}
+.jar-dialog-heading{display:flex;align-items:start;justify-content:space-between;gap:14px}
+.jar-dialog-heading h2{font-size:clamp(22px,4vw,34px);margin:0 0 18px;line-height:1.1}
+.jar-dialog-heading button,.jar-views button{border:1px solid #c7d3ce;background:#fff;color:inherit;border-radius:999px;padding:8px 12px;cursor:pointer}
+.jar-view-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.jar-stage{--jar-radius:96px;--jar-fill:#663620;position:relative;display:grid;place-items:center;height:270px;background:radial-gradient(ellipse at 50% 35%,#fff,#e7e5dd);border-radius:18px;perspective:740px;touch-action:pan-y;cursor:grab;overflow:hidden}
+.jar-stage:active{cursor:grabbing}
+.jar-stage.jar-natural{--jar-fill:#bd823b}
+.jar-shadow{position:absolute;bottom:21px;width:185px;height:21px;background:#30292455;filter:blur(9px);border-radius:50%}
+.jar-cylinder{position:relative;width:0;height:194px;transform-style:preserve-3d}
+.jar-strip{position:absolute;top:0;left:-6.8px;width:13.6px;height:194px;display:flex;align-items:center;background:linear-gradient(#282725 0 19%,var(--jar-fill) 20% 92%,#3d261d 100%);backface-visibility:hidden}
+.jar-strip>span{width:100%;height:68%;margin-top:22%;background-size:4800% 100%;background-repeat:no-repeat}
+.jar-lid{position:absolute;width:192px;height:192px;left:-96px;top:-96px;border:5px solid #1f201d;border-radius:50%;background:radial-gradient(#3b3a36,#272623);transform:rotateX(90deg);backface-visibility:hidden}
+.jar-range{display:grid;gap:5px;margin:12px 0;font-weight:650;font-size:14px}
+.jar-range input{width:100%;accent-color:#50786f}
+.jar-views{display:flex;gap:6px;flex-wrap:wrap}
+.jar-label-panel h3{margin:0 0 8px;font-size:20px}
+.jar-label-panel p{font-size:14px;line-height:1.5}
+.jar-flat{overflow:auto;border:1px solid #ded9cb;border-radius:12px;background:#f0ebdc}
+.jar-flat img{display:block;width:1005px;max-width:none;height:auto}
+.jar-label-panel a{display:inline-block;margin-top:12px;text-decoration:underline}
+@media(max-width:640px){.jar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jar-view-grid{grid-template-columns:minmax(0,1fr)}}
+.jar-related{display:block;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
+.jar-detail-link{margin-top:12px}
+.jar-stage{height:320px;background:#ecebe9}
+.jar-front-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#ecebe9;pointer-events:none}
+.jar-strip{background:linear-gradient(to bottom,#23221f 0 6%,transparent 6% 22%,#191917 22% 24%,var(--jar-fill) 26% 94%,#65422e 98%,#332019),repeating-linear-gradient(90deg,#141412 0 1px,#42413d 1px 2px,#242320 2px 3px)}
+.jar-strip>span{height:62%;margin-top:30%}
+.jar-lid{background:radial-gradient(circle,#211713 0 55%,#151513 56% 67%,#53514b 69%,#23221f 74%);transform:rotateX(90deg);backface-visibility:visible}
+.jar-stage::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 -10px 20px #3225120b}
+.jar-views button[aria-pressed=true]{background:#374259;color:#fff;border-color:#374259}
+.jar-label-overview,.jar-label-detail{display:block;width:100%;object-fit:contain;border-radius:12px;background:#ede6d2}
+.jar-label-detail{max-height:320px;object-fit:contain}
+.jar-label-overview{height:auto;aspect-ratio:1005/342}
+.product-detail-copy .product-detail-price{margin:10px 0 8px}
+
+/* Blend the light studio backdrops into the white product surfaces. */
+.product-photo img[src^="/images/jars/"],
+.product-detail-image img[src^="/images/jars/"],
+.jar-stage .jar-front-photo{
+  filter:brightness(1.105);
+}
+.jar-stage,.jar-stage .jar-front-photo{background:#fff}

@@ -1,0 +1,15 @@
+.legal-page{max-width:900px;padding-block:clamp(36px,8vw,88px);color:#374259}
+.legal-page h1{font-size:clamp(38px,7vw,72px);line-height:1.04;margin:0 0 36px;letter-spacing:-.045em}
+.legal-page h2{font-size:21px;margin:26px 0 9px}
+.legal-page p{max-width:68ch;line-height:1.7;margin:0 0 12px}
+.legal-page a,.cookie-notice a,.checkout-panel .checkout-consent a{text-decoration:underline;text-underline-offset:3px}
+.legal-contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;margin-block:28px;padding:20px;background:#e7efeb;border-radius:18px}
+.business-details{display:flex;flex-direction:column;gap:5px;font-style:normal;overflow-wrap:anywhere}
+.legal-links{display:flex;gap:12px 20px;flex-wrap:wrap}
+.footer .cookie-settings{padding:0;border:0;color:inherit;background:none;font:inherit;text-align:left;cursor:pointer}
+.cookie-notice{position:fixed;z-index:25;left:16px;bottom:16px;width:min(530px,calc(100% - 32px));padding:18px 22px;background:#fbfaf6;color:#374259;border:1px solid #ced9d4;border-radius:18px;box-shadow:0 12px 40px #24364729}
+.cookie-notice p{margin:7px 0 13px;font-size:14px;line-height:1.5}
+.cookie-notice .button{min-height:40px}
+.vfit-checkout .checkout-consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0}
+.checkout-consent input{flex:none;margin-top:4px;accent-color:#374259}
+:root{font-family:system-ui,sans-serif}
