@@ -17,3 +17,15 @@
 
 .checkout-coupon{margin:18px 0;padding:14px;background:#f2f5f1;border-radius:12px}
 .checkout-policy-links a{text-decoration:underline}
+
+.vfit-checkout .checkout-panel h2 { line-height: 1.2; }
+.vfit-checkout .checkout-panel input:not([type="checkbox"]),
+.vfit-checkout .checkout-panel select { min-height: 44px; }
+.vfit-checkout .checkout-fields > label { min-width: 0; }
+.vfit-checkout .checkout-line { align-items: baseline; }
+.vfit-checkout .checkout-product { align-items: center; }
+.vfit-checkout .checkout-line > :last-child { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.vfit-checkout .checkout-product span { overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .vfit-checkout .checkout-fields { grid-template-columns: minmax(0, 1fr); }
+}
