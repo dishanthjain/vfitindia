@@ -7,7 +7,7 @@ import FoodGallery from './FoodGallery'
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { ArrowDown, ArrowUpRight, ChevronDown, Menu, Minus, Plus, ShoppingBag, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, ChevronDown, Instagram, Linkedin, Menu, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 
 type PackOption = { label:string; price:number }; type Product = { id:number; name:string; price:number; image:string; badge?:string; category:string; subtitle:string; description:string; packOptions?:PackOption[]; jarId?:string }
 const recipes = [
@@ -24,7 +24,10 @@ function Header({cartCount,onCart}:{cartCount:number;onCart:()=>void}) {
   <div className="header-actions"><button className="bag-button" onClick={onCart} aria-label="Open shopping bag"><ShoppingBag size={19}/><span>Bag</span>{cartCount>0&&<b>{cartCount}</b>}</button><button className="menu-button" onClick={()=>setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-navigation"><span className="menu-icon" aria-hidden="true"><Menu/><X/></span></button></div>
  </header>
 }
-function Footer({onCookies}:{onCookies:()=>void}){return <footer className="footer"><div className="footer-top"><div><div className="footer-logo">V-FIT<span>.</span></div><p>We crafted clean-label protein.</p></div><div className="footer-column"><small>EXPLORE</small><Link to="/shop">Shop all</Link><Link to="/about">About us</Link><Link to="/nutrition">Nutrition</Link><Link to="/recipes">Recipes</Link></div><div className="footer-column"><small>CONNECT</small><a href="mailto:officialvfitin@gmail.com">Email V-FIT ↗</a><a href="tel:+918542842240">+91 8542842240</a><BusinessDetails/><GrievanceDetails/></div><nav className="footer-column" aria-label="Store policies"><small>STORE POLICIES</small>{legalLinks.map(([url,label])=><Link key={url} to={url}>{label}</Link>)}<button type="button" className="cookie-settings" onClick={onCookies}>Cookie preferences</button></nav></div><div className="footer-bottom"><span>© 2026 V FIT-Pure plant-based protein.</span><span>Crafted daily nutrition</span></div></footer>}
+function Footer({onCookies}:{onCookies:()=>void}){return <footer className="footer"><div className="footer-top"><div><div className="footer-logo">V-FIT<span>.</span></div><p>We crafted clean-label protein.</p></div><div className="footer-column"><small>EXPLORE</small><Link to="/shop">Shop all</Link><Link to="/about">About us</Link><Link to="/nutrition">Nutrition</Link><Link to="/recipes">Recipes</Link></div><div className="footer-column"><small>CONNECT</small><a href="mailto:officialvfitin@gmail.com">Email V-FIT ↗</a><a href="tel:+918542842240">+91 8542842240</a><BusinessDetails/><GrievanceDetails/></div><nav className="footer-column" aria-label="Store policies"><small>STORE POLICIES</small>{legalLinks.map(([url,label])=><Link key={url} to={url}>{label}</Link>)}<button type="button" className="cookie-settings" onClick={onCookies}>Cookie preferences</button></nav></div><div className="footer-bottom"><span>© 2026 V FIT-Pure plant-based protein.</span><nav aria-label="V-FIT social media" style={{ display: 'flex', gap: 8 }}>
+  <a href="https://www.linkedin.com/company/veganfiit/" aria-label="V-FIT on LinkedIn" style={{ display: 'grid', placeItems: 'center', width: 44, height: 44, color: 'inherit' }}><Linkedin size={20} aria-hidden="true" /></a>
+  <a href="https://www.instagram.com/_vfit_official" aria-label="V-FIT on Instagram" style={{ display: 'grid', placeItems: 'center', width: 44, height: 44, color: 'inherit' }}><Instagram size={20} aria-hidden="true" /></a>
+</nav></div></footer>}
 function Label({children,light=false}:{children:string;light?:boolean}){return <div className={light?'eyebrow light':'eyebrow'}><i/>{children}</div>}
 function ProductCard({ product, onAdd, onOpen }: { product: Product; onAdd: (product: Product) => void; onOpen: (product: Product) => void }) {
   const href = `/shop#product-${product.id}`
