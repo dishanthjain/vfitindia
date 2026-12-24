@@ -38,15 +38,27 @@ async function razorpay(path, { key, secret }, body) {
   return response.json()
 }
 
+const couponCodes = new Set([
+  'VFIT@KRISHNA',
+  'VFIT@KARTIK',
+  'VFIT@KHUSHI',
+  'VFIT@SUKRITI',
+  'VFIT@AASTHA',
+  'VFIT@MEGHA',
+  'VFIT@ANSHU',
+  'VFIT@ARNAV',
+  'VFIT@KARTIKEY',
+  'VFIT@SNEHA',
+  'VFIT@SHRISHTI',
+  'VFIT@SHAILESH',
+])
+
 function validCoupon(code) {
-  const configured = 'VFIT@KRISHNA'
   const candidate = typeof code === 'string' ? code.trim().toUpperCase() : ''
-  const expectedBytes = Buffer.from(configured)
-  const candidateBytes = Buffer.from(candidate)
-  if (expectedBytes.length !== candidateBytes.length || !timingSafeEqual(expectedBytes, candidateBytes)) {
+  if (!couponCodes.has(candidate)) {
     throw new RequestError(422, 'That coupon code is invalid.')
   }
-  return { applied: true }
+  return { applied: true, code: candidate }
 }
 
 export function checkCoupon(body) {
@@ -106,9 +118,9 @@ function checkoutDetails(body) {
   notes.delivery_inr = String(shipping / 100)
   let discount = 0
   if (body.couponCode !== undefined) {
-    validCoupon(body.couponCode)
+    const { code } = validCoupon(body.couponCode)
     discount = Math.round(subtotal * coupon.percent / 100)
-    notes.discount_inr = (discount / 100).toFixed(2)
+    notes.coupon = `${code} | INR ${(discount / 100).toFixed(2)} discount`
   }
   return { amount: subtotal + shipping - discount, notes }
 }
