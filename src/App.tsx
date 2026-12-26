@@ -55,9 +55,135 @@ function Home({onAdd,onOpen}:{onAdd:(p:Product)=>void;onOpen:(p:Product)=>void})
  </>}
 function Shop({onAdd,onOpen}:{onAdd:(p:Product)=>void;onOpen:(p:Product)=>void}){const [sort,setSort]=useState('featured');const [category,setCategory]=useState('All');const categories=['All','Peanut Butter','Tofu','Plant Milk','Beverages'];const filtered=useMemo(()=>{let list=products.filter(p=>p.id!==3).filter(p=>category==='All'||p.category===category);if(sort==='low')list=[...list].sort((a,b)=>a.price-b.price);if(sort==='high')list=[...list].sort((a,b)=>b.price-a.price);if(sort==='az')list=[...list].sort((a,b)=>a.name.localeCompare(b.name));return list},[sort,category]);return <><section className="shop-hero page-hero"><Label>THE COMPLETE V-FIT CATALOGUE</Label><h1>Find your<br/><em>everyday good.</em></h1><p>V-FIT plant-based favourites, made for real life. Find your next pantry staple.</p><div className="shop-hero-bottom"><span>04 COLLECTIONS</span><span>VARANASI, INDIA</span></div></section><section className="catalog-section section-wrap"><div className="catalog-toolbar"><div className="category-pills">{categories.map(c=><button className={category===c?'active':''} aria-pressed={category===c} key={c} onClick={()=>setCategory(c)}>{c}</button>)}</div><label>Sort by <span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A–Z</option></select><ChevronDown size={14}/></span></label></div><div className="product-grid catalog-grid">{filtered.map(p=><div id={`product-${p.id}`} key={p.id}><ProductCard product={p} onAdd={onAdd} onOpen={onOpen}/></div>)}</div><div className="catalog-bottom"><span>{filtered.length} PRODUCTS AVAILABLE TO ORDER</span><span>MADE FOR EVERYDAY / V-FIT</span></div></section></>}
 function PageHero({label,title,copy,image,alt}:{label:string;title:ReactNode;copy:string;image:string;alt:string}){return <section className="page-hero"><Label>{label}</Label><h1>{title}</h1><p>{copy}</p><div className="page-hero-image"><img src={image} alt={alt}/></div></section>}
-function About(){return <><PageHero label="OUR ROOTS" title={<>Plant-based foods<br/><em>from Varanasi.</em></>} copy="V-FIT makes tofu, soy milk and plant-based thandai in Varanasi." image="/images/fresh-tofu.jpg" alt="Fresh tofu pieces"/><section className="story-section section-wrap"><Label>THE STORY</Label><div><h2>Food for<br/><em>everyday meals.</em></h2><p>Use tofu in curries and scrambles, pour soy milk over cereal, or spread peanut butter on toast. Our range brings plant-based ingredients to familiar recipes.</p><Link className="text-link" to="/shop">Shop V-FIT <ArrowUpRight size={16}/></Link></div></section></>}
+function About() {
+  const values = [
+    ['Compassion', 'We care deeply about people, animals and the planet, making choices that promote kindness in every bite.'],
+    ['Integrity', 'We stay honest and transparent about our ingredients, processes and promises, without taking shortcuts.'],
+    ['Devotion', 'We put dedication and passion into everything we create, with a commitment to supporting your health and fitness journey.'],
+    ['Quality', 'From sourcing raw ingredients to final packaging, we focus on maintaining strict manufacturing standards and delivering fresh, nutritious products.'],
+    ['Sustainability', 'We focus on plant-based alternatives with the aim of reducing our environmental footprint and protecting nature for future generations.'],
+    ['Trustworthiness', 'Trust is the foundation of V FIT. We aim to earn and keep the confidence of households across India, one product at a time.'],
+  ]
+  return <>
+    <PageHero label="ABOUT US" title={<>Fit for you.<br/><em>Fit for life.</em></>} copy="V FIT brings together great taste, plant-based nutrition and care for our planet." image="/images/fresh-tofu.jpg" alt="Fresh tofu pieces"/>
+    <section className="section-wrap brand-story">
+      <div className="brand-introduction">
+        <h2>Welcome to V FIT</h2>
+        <div>
+          <p>We specialize in manufacturing high-quality peanut butter and soy-based tofu for health-conscious individuals, fitness enthusiasts and families looking for wholesome everyday alternatives.</p>
+          <p>Every jar and block we make reflects our belief that eating well shouldn’t come at the expense of nature. By focusing on honest, plant-powered ingredients, we make it easy to include plant protein in your daily meals.</p>
+        </div>
+      </div>
+      <div className="brand-purpose">
+        <article><h2>Our mission</h2><p>To become one of the most trusted plant-based nutrition brands across India within the next three years, earning that trust through consistent quality, transparency and products our customers can rely on every day.</p></article>
+        <article><h2>Our vision</h2><p>To create delicious, vegan-friendly alternatives that nourish people while supporting and protecting nature for a healthier, more sustainable future.</p></article>
+      </div>
+      <h2>Our core values</h2>
+      <div className="brand-values">{values.map(([name, copy]) => <article key={name}><h3>{name}</h3><p>{copy}</p></article>)}</div>
+      <div className="brand-join">
+        <h2>Join the V FIT movement</h2>
+        <p>Whether you’re blending a post-workout smoothie, whipping up a quick stir-fry or upgrading your family’s pantry, V FIT is here to support your journey.</p>
+        <p>Explore our products or reach out to us at <a href="mailto:officialvfitin@gmail.com">officialvfitin@gmail.com</a> or <a href="tel:+918542842240">+91 8542842240</a> to learn more, partner with us or place an order.</p>
+        <Link className="button primary" to="/shop">Explore our products <ArrowUpRight size={16}/></Link>
+      </div>
+    </section>
+  </>
+}
 function Nutrition(){return <><PageHero label="PRODUCT INFORMATION" title={<>Know what’s<br/><em>in your food.</em></>} copy="Use the information on each product label to compare ingredients, nutrition, allergens and storage instructions." image="/images/almond-milk.jpg" alt="Almond milk"/><section className="nutrition-content section-wrap"><h2>Read the label</h2><div className="nutrition-list"><article><div><h3>Ingredients and allergens</h3><p>Check the individual pack for ingredients, allergens and cross-contact warnings. If you have an allergy, ask V-FIT for the current label before ordering.</p></div></article><article><div><h3>Storage</h3><p>Follow the temperature, use-by and after-opening instructions printed on your pack.</p></div></article></div></section></>}
-function Recipes(){return <><PageHero label="KITCHEN INSPIRATION" title={<>Clean plant-based<br/><em>recipes.</em></>} copy="Nourish your body with simple dishes crafted around our fresh tofu, creamy soy milk, and pure peanut butter." image="/images/tofu-bhurji.jpg" alt="Spiced tofu bhurji"/><section className="story-section section-wrap"><Label>FEATURED DISH</Label><div><h2>Spiced Tofu<br/><em>Bhurji</em></h2><p>A quick scramble made with tofu, turmeric and vegetables.</p><p>Serve hot with toasted sourdough or local flatbreads, finished with a squeeze of fresh lime and chopped coriander.</p></div></section><section className="section-wrap recipe-page"><Label>EVERYDAY STAPLES</Label><h2 className="recipe-subheading">Simple kitchen creations</h2><div className="journal-grid">{recipes.map((r,i)=><article className="journal-card" key={r.title}><div><img src={r.image} alt={r.title}/><span className="journal-number">0{i+1}</span></div><small>{r.tag}</small><h3>{r.title}</h3><p>{r.description}</p></article>)}</div><p className="recipe-stock">Stock your pantry — Get fresh, clean-label plant protein delivered straight to your kitchen in Varanasi.</p></section></>}
+const recipeCollections = [
+  {
+    title: 'Peanut butter recipes',
+    id: 'peanut-butter-recipes',
+    recipes: [
+      {
+        title: 'Creamy banana peanut butter smoothie',
+        occasion: 'Post-workout fuel',
+        ingredients: ['2 tbsp V FIT peanut butter', '1 ripe banana', '1 cup almond, soy or oat milk', '1 tsp chia seeds', 'A pinch of cinnamon', 'Ice cubes'],
+        method: 'Blend all the ingredients until smooth and frothy. Serve chilled for a quick breakfast or post-workout drink.',
+      },
+      {
+        title: 'No-bake peanut butter and oat energy bites',
+        occasion: 'Quick snack',
+        ingredients: ['1 cup rolled oats', '½ cup V FIT peanut butter', '¼ cup dates, blended into a paste, or maple syrup', '2 tbsp flaxseeds', 'A pinch of salt'],
+        method: 'Mix everything in a bowl until it forms a sticky dough. Roll into bite-sized balls or laddoos and refrigerate for 30 minutes to set.',
+      },
+      {
+        title: 'Thai-style peanut butter noodles',
+        occasion: '15-minute dinner',
+        ingredients: ['Cooked whole-wheat or rice noodles', '2 tbsp V FIT peanut butter', '1 tbsp soy sauce', '1 tsp ginger-garlic paste', 'Lime juice and chilli flakes', 'Warm water, to thin the sauce', 'Sliced carrots and bell peppers', 'Crushed peanuts, to garnish'],
+        method: 'Whisk the peanut butter, soy sauce, ginger-garlic paste, lime juice, chilli flakes and warm water into a creamy sauce. Toss with hot noodles and sautéed vegetables, then garnish with crushed peanuts.',
+      },
+      {
+        title: 'Peanut butter oats bowl',
+        occasion: 'Wholesome breakfast',
+        ingredients: ['½ cup rolled oats', '1 cup water or plant milk', '1½ tbsp V FIT peanut butter', 'Sliced apple or banana', 'Pumpkin seeds', 'A dash of cardamom'],
+        method: 'Cook the oats in water or plant milk until creamy. Swirl in the peanut butter while warm and top with fresh fruit, pumpkin seeds and cardamom.',
+      },
+      {
+        title: 'Roasted chickpea salad with peanut butter dressing',
+        occasion: 'Savoury twist',
+        ingredients: ['2 tbsp V FIT peanut butter', '1 tbsp lemon juice', '1 tsp cumin powder', '½ tsp black pepper', 'Warm water and salt to taste', 'Roasted chickpeas, cucumber, tomatoes and fresh greens'],
+        method: 'Whisk the peanut butter, lemon juice, cumin, pepper, warm water and salt until smooth. Drizzle over the roasted chickpeas, cucumber, tomatoes and fresh greens.',
+      },
+    ],
+  },
+  {
+    title: 'Tofu recipes',
+    id: 'tofu-recipes',
+    recipes: [
+      {
+        title: 'Tofu bhurji',
+        occasion: 'Indian everyday classic',
+        ingredients: ['200 g V FIT tofu, crumbled', '1 chopped onion', '1 chopped tomato', '1 green chilli', '½ tsp turmeric', '½ tsp cumin seeds', '1 tsp garam masala', 'Coriander leaves, oil and salt'],
+        method: 'Heat the oil and let the cumin seeds splutter. Sauté the onion and chilli until golden. Add the tomato and spices, cook until soft, then stir in the crumbled tofu. Cook for 5–6 minutes and garnish with fresh coriander.',
+      },
+      {
+        title: 'Crispy kadai tofu',
+        occasion: 'Dinner favourite',
+        ingredients: ['200 g V FIT tofu, cubed and lightly pan-fried', '1 diced onion', '1 diced capsicum', '2 puréed tomatoes', '1 tbsp ginger-garlic paste', 'Coriander seeds, red chilli powder and garam masala', 'Oil and salt'],
+        method: 'Sauté the ginger-garlic paste and tomato purée in oil with the spices until the oil separates. Add the diced onion, capsicum and crispy tofu cubes. Simmer for 4–5 minutes and serve hot with roti or rice.',
+      },
+      {
+        title: 'Honey-free chilli garlic tofu stir-fry',
+        occasion: 'Quick and bold',
+        ingredients: ['200 g V FIT tofu, cubed', '1 tbsp cornstarch', '2 tbsp soy sauce', '1 tbsp chilli sauce', 'Minced garlic', 'Spring onions and sesame seeds', 'Oil for pan-searing'],
+        method: 'Coat the tofu cubes lightly in cornstarch and pan-sear in oil until golden. In the same pan, combine the garlic, soy sauce, chilli sauce and a splash of water. Add the tofu, toss to coat evenly and top with spring onions and sesame seeds.',
+      },
+      {
+        title: 'Vegan tofu tikka skewers',
+        occasion: 'Party and grill special',
+        ingredients: ['200 g V FIT tofu, pressed and cubed', '½ cup plant-based curd or thick cashew paste', '1 tsp turmeric', '1 tsp Kashmiri red chilli powder', '1 tsp chaat masala', '1 tbsp besan (gram flour)', 'Lemon juice and salt', 'Bell peppers and onions', 'Mint chutney, to serve'],
+        method: 'Mix the plant-based curd with the spices, besan, lemon juice and salt. Marinate the tofu, bell peppers and onions for 30 minutes. Thread onto skewers and grill on a tawa or cook in an air fryer or oven until lightly charred at the edges. Serve with mint chutney.',
+      },
+      {
+        title: 'Palak tofu (spinach and tofu curry)',
+        occasion: 'Everyday classic',
+        ingredients: ['200 g V FIT tofu, cubed', '2 cups blanched spinach, puréed', '1 onion', '2 cloves garlic', '½ tsp cumin seeds', '½ tsp garam masala', 'Salt and oil'],
+        method: 'Sauté the cumin seeds, garlic and onion in oil until soft. Pour in the spinach purée, add the spices and salt, and simmer for 5 minutes. Gently fold in the tofu cubes, cook for another 3 minutes and serve warm.',
+      },
+    ],
+  },
+]
+function Recipes() {
+  return <>
+    <PageHero label="RECIPES" title={<>Plant-based<br/><em>recipes.</em></>} copy="Ten ways to cook with V FIT peanut butter and tofu, from quick breakfasts to family dinners." image="/images/tofu-bhurji.jpg" alt="Spiced tofu bhurji"/>
+    <div className="section-wrap recipe-collection">
+      <nav className="recipe-jumps" aria-label="Recipe collections">{recipeCollections.map(group => <a className="button ghost" href={'#' + group.id} key={group.id}>{group.title}<ArrowDown size={16}/></a>)}</nav>
+      {recipeCollections.map(group => <section className="recipe-group" id={group.id} key={group.id}>
+        <h2>{group.title}</h2>
+        <div className="recipe-cards">{group.recipes.map(recipe => <article className="recipe-card" key={recipe.title}>
+          <p className="recipe-occasion">{recipe.occasion}</p>
+          <h3>{recipe.title}</h3>
+          <h4>Ingredients</h4>
+          <ul>{recipe.ingredients.map(ingredient => <li key={ingredient}>{ingredient}</li>)}</ul>
+          <h4>Method</h4>
+          <p>{recipe.method}</p>
+        </article>)}</div>
+      </section>)}
+      <Link className="button primary" to="/shop">Shop V FIT ingredients <ArrowUpRight size={16}/></Link>
+    </div>
+  </>
+}
 function Contact(){return <><section className="contact-hero"><Label light>PARTNER WITH US</Label><h1>Varanasi-crafted<br/><em>nutrition inquiries.</em></h1><p>Whether you are looking to secure bulk orders of fresh tofu, stock our plant milks, or partner with us in Uttar Pradesh, our team is ready to assist.</p></section><section className="contact-content section-wrap"><div><Label>GET IN TOUCH</Label><h2>Let's make<br/>something <em>good.</em></h2></div><div className="contact-links"><a href="mailto:officialvfitin@gmail.com"><span>EMAIL</span>officialvfitin@gmail.com <ArrowUpRight/></a><a href="tel:+918542842240"><span>PHONE</span>+91 8542842240 <ArrowUpRight/></a><div><span>LOCATION</span>Varanasi, Uttar Pradesh, India</div><div className="contact-extra"><span>PARTNER WITH US</span>We supply fresh tofu, soy milk, and vegan Thandai across major cities in Uttar Pradesh. Retailers and distributors can request cold-chain logistics details. Collaborate with V Fit to introduce plant-based options to your gym, cafe, or school. We offer custom packaging and bulk pricing models.</div><div className="contact-extra"><span>WHATSAPP</span>Connect directly with our support team on WhatsApp for quick, real-time assistance regarding local delivery schedules and stock availability in Varanasi.</div></div></section></>}
 const blogArticles=[{id:1,title:'Cooking with Soya Tofu in Varanasi',date:'7/29/2026',read:'2 min read',image:'/images/fresh-tofu.jpg',intro:'Soya tofu is a versatile, plant-based alternative to paneer that fits naturally into everyday Indian cooking. Its mild flavour makes it easy to use in familiar dishes while offering a dairy-free option for people exploring plant-based meals.',paragraphs:['Tofu can be added to curries, bhurji, wraps, salads and stir-fries. It absorbs spices and marinades well, so it works with traditional Indian flavours as easily as it does in modern recipes.','For a simple meal, crumble tofu with onion, tomato, turmeric and coriander to make a quick bhurji. You can also cube it, lightly season it and add it to a vegetable stir-fry or curry.','V-FIT makes fresh tofu in Varanasi for people looking for a convenient plant-based ingredient. Choose the preparation and seasoning that suit your meal, and keep it refrigerated according to the product label.'],closing:'Bring a little more plant-based variety to your everyday meals with V-FIT tofu.'},{id:2,title:'Ways to Use Unsweetened Soya Milk',date:'7/29/2026',read:'2 min read',image:'/images/soy-pour-hero.jpg',intro:'Soya milk is a familiar, versatile plant-based drink made from soybeans. Its neutral taste makes it easy to enjoy on its own or use in everyday drinks, breakfast bowls and recipes.',paragraphs:['Pour chilled soya milk over cereal, blend it into a smoothie, or add it to tea and coffee. It can also be used in cooking when you want a dairy-free milk alternative.','Soy is known for providing plant protein. If you are comparing products, check the ingredient list, nutrition panel and serving information so you can choose the option that suits your dietary needs.','V-FIT Unsweetened Soy Milk is made for everyday use without added sweetness. Keep the pack stored as directed and refrigerate after opening, following the label instructions.'],closing:'Make V-FIT Unsweetened Soy Milk part of your daily routine, from breakfast to your favourite recipes.'}]
 function Blog(){const [active,setActive]=useState<number|null>(null);const article=blogArticles.find(a=>a.id===active);return <><section className="blog-page section-wrap"><h1>Blog</h1><div className="blog-grid">{blogArticles.map(a=><article className="blog-card" key={a.id}><button className="blog-card-image" onClick={()=>setActive(a.id)} aria-label={`Read ${a.title}`}><img src={a.image} alt={a.id===1?'Fresh soya tofu pieces':'A bowl of soya milk with soybeans'}/></button><h2>{a.title}</h2><p className="blog-meta">{a.date} · {a.read}</p><p>{a.intro}</p><button className="blog-read-more" onClick={()=>setActive(a.id)}>Read article <ArrowUpRight size={15}/></button></article>)}</div></section>{article&&<div className="blog-detail-backdrop" onClick={()=>setActive(null)}><article className="blog-detail-panel" role="dialog" aria-modal="true" aria-label={article.title} onClick={e=>e.stopPropagation()}><button className="blog-detail-close" onClick={()=>setActive(null)} aria-label="Close article"><X size={20}/></button><img src={article.image} alt={article.id===1?'Fresh tofu pieces':'Soya milk and soybeans'}/><div className="blog-detail-content"><h2>{article.title}</h2><p className="blog-meta">{article.date} · {article.read}</p><p>{article.intro}</p>{article.paragraphs.map((p,i)=><p key={i}>{p}</p>)}<p>{article.closing}</p></div></article></div>}</>}
